@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Precious-Material Issue-&amp;-Return Weight Ledger · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Karigar Weights <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="top">
+    <h1>Gold, silver and zari with karigars</h1>
+    <div class="field narrow">
+      <label for="by">Your name <span class="hint">saved with every entry</span></label>
+      <input type="text" id="by" maxlength="60" autocomplete="name">
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">Who holds what</button>
+    <button type="button" data-tab="issue" aria-pressed="false">Issue</button>
+    <button type="button" data-tab="return" aria-pressed="false">Return</button>
+    <button type="button" data-tab="close" aria-pressed="false">Close and settle</button>
+    <button type="button" data-tab="jobs" aria-pressed="false">Jobs</button>
+    <button type="button" data-tab="statement" aria-pressed="false">Statement</button>
+    <button type="button" data-tab="karigars" aria-pressed="false">Karigars</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <section class="card panel" id="panel-board">
+    <h2>Material out with each karigar</h2>
+    <ul class="board" id="board-list"></ul>
+    <p class="empty" id="board-empty" hidden>Nothing recorded yet. Add a karigar under <strong>Karigars</strong>, then a job under <strong>Jobs</strong>, then issue material to it. For material already out today, enter the job and its issue with the date it really went out.</p>
+    <p class="note">Gold and silver are compared as fine metal: weight × purity. Shortage on one job is never set off against excess on another. Excess is wastage that was allowed but not used. Whether it belongs to the karigar or the shop depends on what you agreed.</p>
+  </section>
+
+  <section class="card panel" id="panel-issue" hidden>
+    <h2>Issue material</h2>
+    <form id="issue-form" data-kind="issue" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="issue-job">Job</label><select id="issue-job" data-job="open" required></select></div>
+        <div class="field"><label for="issue-at">Handed over at</label><input type="datetime-local" id="issue-at" name="at" required></div>
+      </div>
+      <p class="hint" data-standing></p>
+      <div class="row2">
+        <div class="field"><label for="issue-gross">Weight on the scales, g</label><input type="text" id="issue-gross" name="gross" inputmode="decimal" required></div>
+        <div class="field"><label for="issue-other">Of that, stones, lac or cloth, g <span class="hint">0 if none</span></label><input type="text" id="issue-other" name="other" inputmode="decimal" required value="0"></div>
+      </div>
+      <div data-fine>
+      <div class="row2">
+        <div class="field"><label for="issue-purity">Purity, parts in 1000 <span class="hint">22 carat is 916 or 916.67, as you agreed</span></label><input type="text" id="issue-purity" name="purity" inputmode="decimal" required></div>
+        <div class="field"><label for="issue-tested">How is that known</label>
+          <select id="issue-tested" name="tested" required>
+            <option value="">Choose…</option>
+            <option value="tested">Tested: assay, XRF or hallmark</option>
+            <option value="stated">Stated or assumed, not tested</option>
+          </select></div>
+      </div>
+      </div>
+      <div class="field"><label for="issue-note">Note <span class="hint">bar, wire, solder, challan number</span></label><input type="text" id="issue-note" name="note" maxlength="300"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save issue</button></div>
+    </form>
+  </section>
+
+  <section class="card panel" id="panel-return" hidden>
+    <h2>Take back work, scrap or unused material</h2>
+    <form id="return-form" data-kind="return" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="return-job">Job</label><select id="return-job" data-job="open" required></select></div>
+        <div class="field"><label for="return-at">Came back at</label><input type="datetime-local" id="return-at" name="at" required></div>
+      </div>
+      <p class="hint" data-standing></p>
+      <div class="row2">
+        <div class="field"><label for="return-part">What came back</label>
+          <select id="return-part" name="part" required>
+            <option value="">Choose…</option>
+            <option value="finished">Finished work</option>
+            <option value="scrap">Scrap, filings or cuttings</option>
+            <option value="unused">Unused material</option>
+          </select></div>
+        <div class="field"><label for="return-gross">Weight on the scales, g</label><input type="text" id="return-gross" name="gross" inputmode="decimal" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="return-other">Of that, stones, lac or cloth, g <span class="hint">type 0 if none</span></label><input type="text" id="return-other" name="other" inputmode="decimal" required></div>
+        <div class="field"></div>
+      </div>
+      <p class="hint" id="return-hint"></p>
+      <div data-fine>
+      <div class="row2">
+        <div class="field"><label for="return-purity">Purity, parts in 1000 <span class="hint">22 carat is 916 or 916.67, as you agreed</span></label><input type="text" id="return-purity" name="purity" inputmode="decimal" required></div>
+        <div class="field"><label for="return-tested">How is that known</label>
+          <select id="return-tested" name="tested" required>
+            <option value="">Choose…</option>
+            <option value="tested">Tested: assay, XRF or hallmark</option>
+            <option value="stated">Stated or assumed, not tested</option>
+          </select></div>
+      </div>
+      </div>
+      <div class="field"><label for="return-note">Note <span class="hint">piece numbers, who weighed it</span></label><input type="text" id="return-note" name="note" maxlength="300"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save return</button></div>
+    </form>
+  </section>
+
+  <section class="card panel" id="panel-close" hidden>
+    <h2>Close a job</h2>
+    <p class="hint">Close a job when all the work, scrap and unused material is back. Only then does it count as short or within the wastage.</p>
+    <form id="close-form" data-kind="close" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="close-job">Job</label><select id="close-job" data-job="open" required></select></div>
+        <div class="field"><label for="close-at">Closed at</label><input type="datetime-local" id="close-at" name="at" required></div>
+      </div>
+      <dl class="costs" id="close-sum" aria-live="polite"></dl>
+      <div class="field"><label for="close-note">Note <span class="hint">who was present at the weighing</span></label><input type="text" id="close-note" name="note" maxlength="300"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Close this job</button></div>
+    </form>
+
+    <h2 class="next">Settle a shortage or an excess</h2>
+    <p class="hint">A settlement lowers what is left to settle. The shortage itself stays on the karigar’s record.</p>
+    <form id="settle-form" data-kind="settle" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="settle-job">Job</label><select id="settle-job" data-job="unsettled" required></select></div>
+        <div class="field"><label for="settle-at">Settled at</label><input type="datetime-local" id="settle-at" name="at" required></div>
+      </div>
+      <p class="hint" data-standing></p>
+      <div class="row2">
+        <div class="field"><label for="settle-which">What is being settled</label>
+          <select id="settle-which" name="which" required>
+            <option value="">Choose…</option>
+            <option value="short">Shortage: the karigar makes it good</option>
+            <option value="excess">Excess: the shop gives it to the karigar, or keeps it</option>
+          </select></div>
+        <div class="field"><label for="settle-how">How</label>
+          <select id="settle-how" name="how" required>
+            <option value="">Choose…</option>
+            <option value="material">Material handed over</option>
+            <option value="money">Money or wages</option>
+            <option value="letgo">Let go, by agreement</option>
+          </select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="settle-weight">Weight handed over, g</label><input type="text" id="settle-weight" name="weight" inputmode="decimal" required></div>
+        <div class="field" data-metal><label for="settle-purity">Its purity, parts in 1000</label><input type="text" id="settle-purity" name="purity" inputmode="decimal" required></div>
+      </div>
+      <p class="note" id="settle-wages" hidden>If the karigar is your employee, wages may be cut only for a loss directly due to their own neglect or default, by no more than that loss, and only after they have had a chance to explain (Code on Wages, 2019, sections 18 and 21). A shortage here does not prove neglect. Check before you deduct.</p>
+      <div class="field"><label for="settle-note">Note <span class="hint">for money: the amount and the rate used</span></label><input type="text" id="settle-note" name="note" maxlength="300"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save settlement</button></div>
+    </form>
+  </section>
+
+  <section class="card panel" id="panel-jobs" hidden>
+    <h2>Jobs</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Jobs">
+      <table class="breakdown wide" id="job-table">
+        <thead><tr><th>Job</th><th>Karigar</th><th class="num">Issued</th><th class="num">Back</th><th class="num">Not back</th><th class="num">Wastage allowed</th><th>Standing</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="btnrow"><a class="btn ghost" href="api/jobs.csv" download>Download all jobs as CSV</a></p>
+    <h3>Start a job</h3>
+    <form id="job-form" data-kind="job" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="job-karigar">Karigar</label><select id="job-karigar" name="karigar" required></select></div>
+        <div class="field"><label for="job-at">Agreed at</label><input type="datetime-local" id="job-at" name="at" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="job-code">Job or bag number</label><input type="text" id="job-code" name="code" maxlength="40" required></div>
+        <div class="field"><label for="job-what">What is being made</label><input type="text" id="job-what" name="what" maxlength="120" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="job-material">Material</label>
+          <select id="job-material" name="material" required>
+            <option value="">Choose…</option>
+            <option value="gold">Gold</option>
+            <option value="silver">Silver</option>
+            <option value="zari">Zari thread</option>
+          </select></div>
+        <div class="field" id="job-quality-field" hidden><label for="job-quality">Zari quality <span class="hint">each has its own balance</span></label><input type="text" id="job-quality" name="quality" maxlength="80" list="qualities" required><datalist id="qualities"></datalist></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="job-wastage">Wastage agreed, % <span class="hint">0 if none</span></label><input type="text" id="job-wastage" name="wastage" inputmode="decimal" required></div>
+        <div class="field"><label for="job-basis">Percentage of what</label>
+          <select id="job-basis" name="basis" required>
+            <option value="">Choose…</option>
+            <option value="finished">Finished weight, stones and cloth taken off</option>
+            <option value="issued">Material issued, less unused returned</option>
+          </select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="job-step">Your scales read to</label>
+          <select id="job-step" name="step" required>
+            <option value="">Choose…</option>
+            <option value="1">0.001 g</option>
+            <option value="10">0.01 g</option>
+            <option value="100">0.1 g</option>
+            <option value="1000">1 g</option>
+          </select></div>
+        <div class="field"></div>
+      </div>
+      <p class="hint">Agree the percentage and what it is a percentage of with the karigar before the material goes out. The two choices give different weights.</p>
+      <div class="btnrow"><button class="btn primary" type="submit">Save job</button></div>
+    </form>
+  </section>
+
+  <section class="card panel" id="panel-statement" hidden>
+    <h2>Statement</h2>
+    <div class="field narrow"><label for="statement-pick">Karigar and material</label><select id="statement-pick"></select></div>
+    <p class="hint" id="statement-head"></p>
+    <ul class="board" id="statement-jobs"></ul>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Entries, in the order they happened">
+      <table class="breakdown wide" id="statement-table">
+        <thead><tr><th>Entry</th><th>Happened</th><th>Job</th><th>What</th><th class="num">Change</th><th class="num">Out with karigar</th><th>Recorded</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Nothing is overwritten. A corrected or removed entry stays here beside the one that replaced it.</p>
+    <p class="signs"><span>Karigar’s signature</span><span>For the shop</span><span>Date</span></p>
+    <p class="btnrow"><button class="btn ghost" type="button" id="statement-print" hidden>Print</button> <a class="btn ghost" id="statement-csv" href="#" download hidden>Download as CSV</a></p>
+  </section>
+
+  <section class="card panel" id="panel-karigars" hidden>
+    <h2>Karigars</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Karigars">
+      <table class="breakdown wide" id="karigar-table">
+        <thead><tr><th>Name</th><th>Note</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h3>Add a karigar</h3>
+    <form id="karigar-form" data-kind="karigar" autocomplete="off">
+      <input type="hidden" name="at">
+      <div class="row2">
+        <div class="field"><label for="karigar-name">Name</label><input type="text" id="karigar-name" name="name" maxlength="80" required></div>
+        <div class="field"><label for="karigar-note">Note <span class="hint">skill, workshop</span></label><input type="text" id="karigar-note" name="note" maxlength="200"></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save karigar</button></div>
+    </form>
+  </section>
+
+  <p class="hint noprint">Everything is kept in one file on this computer: <span id="data-file"></span>. Copy that file to back it up.</p>
+</main>
+
+<dialog id="ask" aria-labelledby="ask-title">
+  <form method="dialog">
+    <h2 id="ask-title"></h2>
+    <p id="ask-text"></p>
+    <div class="field" id="ask-field" hidden><label for="ask-reason">Reason</label><input type="text" id="ask-reason" maxlength="300"></div>
+    <div class="btnrow"><button class="btn primary" value="yes" id="ask-yes"></button><button class="btn ghost" value="no" formnovalidate>Go back</button></div>
+  </form>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

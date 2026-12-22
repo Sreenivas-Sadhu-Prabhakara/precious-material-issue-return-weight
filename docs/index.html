@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Precious-Material Issue-&amp;-Return Weight Ledger · Open MSME</title>
+<meta name="description" content="Record gold, silver and zari issued to karigars and what comes back. See what is short on each job and with each karigar after the agreed wastage. One free program that runs on your own computer.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Karigar Weights <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft · India</p>
+    <h1>Know what each karigar holds, and what is short</h1>
+    <p class="lede">For jewellery karkhanas, goldsmith and silversmith units, and zari workshops. Record what goes out and what comes back, and see on each job whether the loss is within the wastage you agreed.</p>
+    <div class="who">
+      <span class="pill">Gold, silver, zari thread</span>
+      <span class="pill">One program, runs on your own computer</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Records each issue</strong> to a karigar by weight and purity, against a job with its agreed wastage.</li>
+      <li><strong>Records what comes back</strong>: finished work, scrap, and unused material.</li>
+      <li><strong>Works out the shortage or excess</strong> on each job and for each karigar.</li>
+      <li><strong>Keeps a running balance</strong> of the material out with each karigar.</li>
+      <li><strong>Records settlements</strong> in metal, money or wages, and shortages let go.</li>
+      <li><strong>Prints a statement</strong> with places for both signatures, or downloads it as CSV.</li>
+    </ul>
+
+    <h2>Worked example</h2>
+    <p>This example is made up. Do not copy its purities or wastage.</p>
+    <p>A karigar gets 50.000 g of gold at 995 to make a ring set at 916. He adds his own alloy. The wastage agreed is 2.5% of the finished weight. The finished rings weigh 48.620 g, of which 2.400 g is stones.</p>
+    <pre tabindex="0">Issued     50.000 g            × 995 ÷ 1000  =  49.750 g fine
+Finished   48.620 − 2.400 g    × 916 ÷ 1000  =  42.338 g fine
+Scrap       6.150 g            × 900 ÷ 1000  =   5.535 g fine
+Unused      0.500 g            × 995 ÷ 1000  =   0.498 g fine
+
+Lost       49.750 − 42.338 − 5.535 − 0.498   =   1.379 g fine
+Allowed    2.5% of 42.338                    =   1.058 g fine
+Short      1.379 − 1.058                     =   0.321 g fine</pre>
+    <p>By plain weight, 52.870 g of metal came back for 50.000 g issued, and nothing would look missing. The alloy he added hides the loss.</p>
+    <p>The same 2.5% taken on material issued less unused would allow 1.231 g, and the job would be 0.148 g short. So the tool asks which one you agreed.</p>
+
+    <h2>How it avoids a wrong answer</h2>
+    <ul>
+      <li><strong>Pure metal is compared with pure metal.</strong> Every gold and silver weight is turned into fine weight first.</li>
+      <li><strong>Jobs are not set off against each other.</strong> Too much back on one job does not hide a shortage on another.</li>
+      <li><strong>An open job is neither short nor cleared.</strong> All of its material counts as out until you close it.</li>
+      <li><strong>Untested purity is never shown green.</strong> The tool says how much of the metal rests on a purity nobody tested.</li>
+      <li><strong>Small differences are put in proportion.</strong> It says when a shortage is no more than your scales could misread.</li>
+      <li><strong>Later changes stay on view.</strong> If the wastage is raised or a weight corrected after closing, the first result stays beside the new one.</li>
+    </ul>
+
+    <h2>Install and run</h2>
+    <p>You need Go 1.25 or later. There is nothing else to install.</p>
+    <pre tabindex="0">git clone https://github.com/Sreenivas-Sadhu-Prabhakara/precious-material-issue-return-weight
+cd precious-material-issue-return-weight
+go build -o precious-material-issue-return-weight .
+./precious-material-issue-return-weight</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. Use <code>-addr</code> for another port and <code>-data</code> for another data file.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It cannot test purity, or tell whether the zari that came back is the zari that went out.</li>
+      <li>It shows a difference in weight, not who caused it.</li>
+      <li>It does not decide who keeps the wastage that was allowed but not used. That depends on your agreement.</li>
+      <li>It does not value a shortage in rupees, or work out making charges.</li>
+      <li>It is for one computer. Separate copies do not share a ledger.</li>
+    </ul>
+    <p>No law sets a karigar’s wastage, so the tool applies none. Two rules in India are worth knowing. An employee’s wages may be cut for lost goods only where the loss is directly due to their neglect or default, and only after a chance to explain (Code on Wages, 2019, <a href="https://indiankanoon.org/doc/38150456/">section 18</a> and <a href="https://indiankanoon.org/doc/92428066/">section 21</a>). And a GST-registered business must normally get material sent for job work back within one year (<a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter21/section143_v1.00.html">CGST Act, section 143</a>). This tool checks neither.</p>
+
+    <h2>Your data</h2>
+    <p>Everything is in one file on your computer, named by <code>-data</code>. The program sends nothing anywhere. Back up by copying that file.</p>
+
+    <h2>Related tools</h2>
+    <p><a href="https://sreenivas-sadhu-prabhakara.github.io/jewellery-stock-huid-making-charge/">Jewellery stock, HUID and making charges</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/artisan-payment-wage-ledger/">artisan payment and wage ledger</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/embroidery-stitch-count-pricing-zari/">embroidery and zari pricing</a>, and <a href="https://sreenivas-sadhu-prabhakara.github.io/jobwork-itc04-reconciler/">job-work ITC-04 reconciler</a>.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/precious-material-issue-return-weight">Source</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

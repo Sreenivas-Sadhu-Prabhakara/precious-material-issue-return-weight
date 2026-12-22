@@ -1,0 +1,16 @@
+# the built binary
+/precious-material-issue-return-weight
+/precious-material-issue-return-weight.exe
+
+# the karigars' weight ledger — never commit it
+*-data.json
+*-data.json.tmp-*
+*.csv
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+.tmp/
