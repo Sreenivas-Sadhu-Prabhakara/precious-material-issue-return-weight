@@ -257,7 +257,7 @@ func (e *Entry) fill(f map[string]string, l Ledger, live map[int]Entry, before J
 			return err
 		}
 		for _, o := range live {
-			if o.Kind == KindKarigar && !o.Void && o.ID != e.ID && strings.EqualFold(o.Person.Name, p.Name) {
+			if o.Kind == KindKarigar && !o.Void && o.ID != e.ID && same(o.Person.Name, p.Name) {
 				return fmt.Errorf("%s is on the list already. If this is another person, add something to tell them apart", o.Person.Name)
 			}
 		}
@@ -300,10 +300,10 @@ func (e *Entry) fill(f map[string]string, l Ledger, live map[int]Entry, before J
 			if o.Kind != KindJob || o.ID == e.ID {
 				continue
 			}
-			if !o.Void && strings.EqualFold(o.Terms.Code, t.Code) {
+			if !o.Void && same(o.Terms.Code, t.Code) {
 				return fmt.Errorf("job number %s is in use already", o.Terms.Code)
 			}
-			if !o.Void && strings.EqualFold(o.Terms.Quality, t.Quality) {
+			if !o.Void && same(o.Terms.Quality, t.Quality) {
 				t.Quality = o.Terms.Quality // one spelling, one balance
 			}
 		}

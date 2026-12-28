@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 )
 
 // Times are wall-clock "YYYY-MM-DDTHH:MM" strings, as an HTML datetime-local
@@ -108,3 +109,16 @@ func Grams(mg int64) string {
 }
 
 func tidy(s string) string { return strings.Join(strings.Fields(s), " ") }
+
+// same compares names with case, spaces and punctuation taken out, so "R. Kumar"
+// and "R Kumar", or "J-1" and "j 1", are one thing and not two.
+func same(a, b string) bool { x := squash(a); return x != "" && x == squash(b) }
+
+func squash(s string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			return unicode.ToLower(r)
+		}
+		return -1
+	}, s)
+}

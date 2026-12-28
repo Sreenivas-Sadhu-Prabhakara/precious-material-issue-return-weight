@@ -464,3 +464,32 @@ func TestRoundingIsHalfUp(t *testing.T) {
 		t.Error(Grams(-321), showFineness(91667), showPercent(2500), showPercent(0))
 	}
 }
+
+// Trap 20: the same name typed with other spaces, case or punctuation must not
+// become a second karigar, a second job or a second zari balance.
+func TestOneThingTypedTwoWays(t *testing.T) {
+	b := start(t)
+	b.refuse(Input{Kind: KindKarigar, Fields: fields{"name": "Karigar-A."}}, "on the list already")
+	b.must(goldJob("J-1"))
+	b.refuse(goldJob("j 1"), "in use already")
+	zari := func(code, quality string) Input {
+		return Input{Kind: KindJob, Fields: fields{"karigar": "1", "code": code, "what": "border", "material": Zari, "quality": quality, "wastage": "5", "basis": OnIssued, "step": "100"}}
+	}
+	b.must(zari("Z-1", "Silver-Gilt"))
+	z2 := b.must(zari("Z-2", "silver gilt"))
+	if q := b.job(z2).Terms.Quality; q != "Silver-Gilt" {
+		t.Fatalf("quality kept as %q, want the first spelling", q)
+	}
+	if n := len(b.l.Accounts(now)); n != 2 { // gold and one zari balance
+		t.Fatalf("%d balances, want 2", n)
+	}
+}
+
+func TestPunctuationOnlyQualityStaysItsOwn(t *testing.T) {
+	b := start(t)
+	b.must(goldJob("J-1"))
+	z := b.must(Input{Kind: KindJob, Fields: fields{"karigar": "1", "code": "Z-1", "what": "border", "material": Zari, "quality": "-", "wastage": "5", "basis": OnIssued, "step": "100"}})
+	if q := b.job(z).Terms.Quality; q != "-" {
+		t.Fatalf("quality became %q", q)
+	}
+}

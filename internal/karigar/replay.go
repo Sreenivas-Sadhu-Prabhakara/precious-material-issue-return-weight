@@ -426,7 +426,7 @@ func (l Ledger) Accounts(now time.Time) []Account {
 	ids, byJob := l.split()
 	for _, id := range ids {
 		v := byJob[id].job(id, wall(now))
-		key := fmt.Sprintf("%d|%s|%s", v.Terms.Karigar, v.Terms.Material, strings.ToLower(v.Terms.Quality))
+		key := fmt.Sprintf("%d|%s|%s", v.Terms.Karigar, v.Terms.Material, squash(v.Terms.Quality))
 		a := byKey[key]
 		if a == nil {
 			a = &Account{Key: key, Karigar: v.Karigar, Before: []string{}, Material: v.Material, Unit: v.Unit, Zari: v.Terms.Material == Zari}

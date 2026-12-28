@@ -47,7 +47,8 @@ These are this tool's own conventions, not anyone's rule:
 | The two bases for wastage | Finished weight, or issued less unused. No published source for trade practice was found or used, so go by what you agreed |
 | Purity | Parts in 1000. 22 carat is 22 ÷ 24 = 916.67, and many people use 916. The tool uses what you type |
 | "Is this right?" | A wastage over 20%, the same weight and purity twice in a day, more back than was issued, metal purer than any issued on the job, a zari piece with no cloth weight, anything that changes the result of a closed job, and new wastage terms after material has moved |
-| Refused | A purity of 100 or less, which is usually carats or a percentage typed by mistake |
+| Refused | A purity of 100 or less, which is usually carats or a percentage typed by mistake. A karigar name or job number that is already in use once case, spaces and punctuation are ignored ("R. Kumar" and "R Kumar", "J-1" and "j 1") |
+| One spelling | A zari quality typed with other case, spaces or punctuation joins the balance of the quality already in use, under its first spelling |
 
 ## Install and run
 
