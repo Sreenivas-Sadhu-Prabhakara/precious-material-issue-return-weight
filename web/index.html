@@ -199,7 +199,7 @@
         <div class="field"><label for="job-basis">Percentage of what</label>
           <select id="job-basis" name="basis" required>
             <option value="">Choose…</option>
-            <option value="finished">Finished weight, stones and cloth taken off</option>
+            <option value="finished">Finished work, stones and cloth taken off</option>
             <option value="issued">Material issued, less unused returned</option>
           </select></div>
       </div>
@@ -214,7 +214,7 @@
           </select></div>
         <div class="field"></div>
       </div>
-      <p class="hint">Agree the percentage and what it is a percentage of with the karigar before the material goes out. The two choices give different weights.</p>
+      <p class="hint">Agree the percentage and what it is a percentage of with the karigar before the material goes out. The two choices give different weights. For gold and silver the percentage is taken on the fine metal: 4% of a 10.000 g piece at 916 allows 0.366 g fine, not 0.400 g.</p>
       <div class="btnrow"><button class="btn primary" type="submit">Save job</button></div>
     </form>
   </section>
@@ -226,7 +226,7 @@
     <ul class="board" id="statement-jobs"></ul>
     <div class="tablewrap" tabindex="0" role="region" aria-label="Entries, in the order they happened">
       <table class="breakdown wide" id="statement-table">
-        <thead><tr><th>Entry</th><th>Happened</th><th>Job</th><th>What</th><th class="num">Change</th><th class="num">Out with karigar</th><th>Recorded</th><th></th></tr></thead>
+        <thead><tr><th>Entry</th><th>Happened</th><th>Job</th><th>What</th><th class="num" id="statement-change">Change</th><th class="num" id="statement-out">Out with karigar</th><th>Recorded</th><th></th></tr></thead>
         <tbody></tbody>
       </table>
     </div>

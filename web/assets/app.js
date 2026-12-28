@@ -199,7 +199,7 @@
     if (!S) return;
     ["issue", "return", "settle"].forEach(function (kind) {
       var form = byId(kind + "-form"), j = job(byId(kind + "-job").value), text = "";
-      if (j) text = facts(j) + ". Wastage " + j.wastage + "." + (j.closed ? " Result: " + (j.result > 0 ? g(j.result) + " short" : g(-j.result) + " excess") + ". Left to settle: " + g(Math.abs(j.unsettled)) + "." : "");
+      if (j) text = facts(j) + ". Wastage " + j.wastage + "." + (j.closed ? " Result: " + (j.result > 0 ? g(j.result) + " " + j.unit + " short" : g(-j.result) + " " + j.unit + " excess") + ". Left to settle: " + g(Math.abs(j.unsettled)) + " " + j.unit + "." : "");
       form.querySelector("[data-standing]").textContent = text;
       var fine = form.querySelector("[data-fine]");
       if (fine) enable(fine, !j || j.terms.material !== "zari");
@@ -256,7 +256,7 @@
   function jobItem(j) {
     var li = put(el("li"), el("strong", null, j.terms.code + " "), document.createTextNode(j.terms.what + " "), chip(j.level, j.words));
     var text = facts(j) + ". ";
-    if (j.closed) text += "Wastage allowed " + g(j.allowed) + ". " + (j.rate ? "Lost " + j.rate + " where " + j.wastage + " was agreed. " : "") + "Closed " + when(j.closedAt) + ".";
+    if (j.closed) text += "Wastage allowed " + g(j.allowed) + " " + j.unit + ". " + (j.rate ? "Lost " + j.rate + " where " + j.wastage + " was agreed. " : "") + "Closed " + when(j.closedAt) + ".";
     else text += (j.out ? "Out for " + plural(j.days, "day") + ". " : "") + "Wastage agreed: " + j.wastage + ".";
     li.appendChild(el("span", "small", text));
     j.notes.forEach(function (n) { li.appendChild(el("span", "small warned", n + ".")); });
@@ -275,13 +275,13 @@
 
   function record(a) {
     if (!a.jobsClosed) return "No job closed yet.";
-    return "Over " + plural(a.jobsClosed, "closed job") + ": short on " + a.jobsShort + ", by " + g(a.everShort) + " " + a.unit + " in all, before settlements. Excess on the others " + g(a.everExcess) + ", not set off. Lost " + g(a.everLost) + " against " + g(a.everAllowed) + " allowed.";
+    return "Over " + plural(a.jobsClosed, "closed job") + ": short on " + a.jobsShort + ", by " + g(a.everShort) + " " + a.unit + " in all, before settlements. Excess on the others " + g(a.everExcess) + " " + a.unit + ", not set off. Lost " + g(a.everLost) + " " + a.unit + " against " + g(a.everAllowed) + " " + a.unit + " allowed.";
   }
 
   function untested(a, jobs) {
     var closed = jobs.filter(function (j) { return j.closed && j.untested > 0; });
     if (!closed.length) return null;
-    return el("p", "facts warned", "On " + plural(closed.length, "closed job") + ", " + g(closed.reduce(function (sum, j) { return sum + j.untested; }, 0)) + " " + a.unit + " of what came back rests on a purity nobody tested.");
+    return el("p", "facts warned", "On " + plural(closed.length, "closed job") + ", " + g(closed.reduce(function (sum, j) { return sum + j.untested; }, 0)) + " " + a.unit + " of the metal on them rests on a purity nobody tested.");
   }
 
   function eased(jobs) {
@@ -326,9 +326,11 @@
   function drawStatement() {
     var a = S.accounts.filter(function (x) { return x.key === byId("statement-pick").value; })[0], csv = byId("statement-csv"), head = byId("statement-head");
     csv.hidden = byId("statement-print").hidden = !a;
+    byId("statement-change").textContent = "Change" + (a ? ", " + a.unit : ""); // the unit goes on screen, phone and print
+    byId("statement-out").textContent = "Out with karigar" + (a ? ", " + a.unit : "");
     byId("statement-jobs").replaceChildren();
     if (!a) { head.textContent = ""; fill("statement-table", [], 8, "Choose a karigar and material."); return; }
-    head.textContent = a.karigar + (a.before.length ? " (recorded earlier as " + a.before.join(", ") + ")" : "") + " · " + a.material + ". Out with the karigar on " + when(S.now) + ": " + g(a.out) + " " + a.unit + " (" + g(a.open) + " on open jobs, " + g(a.short) + " short on closed jobs). " + record(a);
+    head.textContent = a.karigar + (a.before.length ? " (recorded earlier as " + a.before.join(", ") + ")" : "") + " · " + a.material + ". Out with the karigar on " + when(S.now) + ": " + g(a.out) + " " + a.unit + " (" + g(a.open) + " " + a.unit + " on open jobs, " + g(a.short) + " " + a.unit + " short on closed jobs). " + record(a);
     byId("statement-jobs").replaceChildren.apply(byId("statement-jobs"), jobsOf(a).map(jobItem));
     csv.href = "api/statement.csv?account=" + encodeURIComponent(a.key);
     fill("statement-table", a.lines.map(function (l) {

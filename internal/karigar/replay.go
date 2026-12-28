@@ -22,7 +22,7 @@ type Sum struct {
 	Loss     int64 `json:"loss"`     // issued less everything back; below zero when more came back
 	Result   int64 `json:"result"`   // loss less allowed: above zero is short, below is excess
 	Doubt    int64 `json:"doubt"`    // the most that rounding on the scales could explain
-	Untested int64 `json:"untested"` // of what came back, how much rests on a purity nobody tested
+	Untested int64 `json:"untested"` // of what was issued or came back, how much rests on a purity nobody tested
 }
 
 func (s Sum) back() int64 { return s.Finished + s.Scrap + s.Unused }
@@ -51,7 +51,7 @@ func (s *Sum) add(t Terms, kind string, m Move) {
 	default:
 		s.Unused += w
 	}
-	if kind == KindReturn && t.Material != Zari && !m.Tested {
+	if t.Material != Zari && !m.Tested { // an issue purity only stated can make a karigar look short, or hide a loss
 		s.Untested += w
 	}
 	s.Base = s.Finished
@@ -224,10 +224,15 @@ func (l Ledger) job(id int, now time.Time) JobView {
 }
 
 func (t Terms) wastage() string {
-	if t.Basis == OnIssued {
+	switch {
+	case t.Material == Zari && t.Basis == OnIssued:
 		return showPercent(t.Wastage) + " of material issued less unused"
+	case t.Material == Zari:
+		return showPercent(t.Wastage) + " of finished weight"
+	case t.Basis == OnIssued: // say so: 4% of a 10 g piece at 916 is 0.366 g fine, not 0.400
+		return showPercent(t.Wastage) + " of the fine metal issued less unused"
 	}
-	return showPercent(t.Wastage) + " of finished weight"
+	return showPercent(t.Wastage) + " of the fine metal in the finished work"
 }
 
 // judge says how the job stands. Only a job where everything back was tested
@@ -235,7 +240,7 @@ func (t Terms) wastage() string {
 func (v *JobView) judge(settled int64) {
 	note := func(format string, a ...any) { v.Notes = append(v.Notes, fmt.Sprintf(format, a...)) }
 	if v.Untested > 0 {
-		note("%s %s of what came back rests on a purity nobody tested. If that purity is lower, more is missing", Grams(v.Untested), v.Unit)
+		note("%s %s of the metal on this job rests on a purity nobody tested. If a purity is not what was stated, the result is wrong by the difference", Grams(v.Untested), v.Unit)
 	}
 	if v.Loss < 0 {
 		note("More came back than was issued, by %s %s. Check the purity, the stones or cloth, and whether an entry is on the wrong job", Grams(-v.Loss), v.Unit)

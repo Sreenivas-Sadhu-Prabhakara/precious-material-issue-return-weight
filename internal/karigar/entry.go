@@ -425,7 +425,7 @@ func (l Ledger) doubts(e Entry, live map[int]Entry, before, after JobView) []str
 	case e.Kind == KindClose && !e.Void:
 		say("this closes job %s with %s. Close it only when everything has come back", after.Terms.Code, outcome(after.Result, unit))
 		if after.Untested > 0 {
-			say("%s %s of what came back rests on a purity nobody tested", Grams(after.Untested), unit)
+			say("%s %s of the metal on this job rests on a purity nobody tested", Grams(after.Untested), unit)
 		}
 	case e.Kind == KindClose:
 		say("job %s goes back to open, and all %s %s not yet returned counts as out with the karigar", after.Terms.Code, Grams(max(0, after.Loss)), unit)

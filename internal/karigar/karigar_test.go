@@ -224,7 +224,7 @@ func TestUntestedPurityAndScaleRounding(t *testing.T) {
 	b.refuse(in, "how the purity is known")
 	in.Fields["tested"] = "stated"
 	b.must(in)
-	b.asks(closeJob(id, "2026-03-04T10:00"), "44.884 g fine of what came back rests on a purity nobody tested")
+	b.asks(closeJob(id, "2026-03-04T10:00"), "44.884 g fine of the metal on this job rests on a purity nobody tested")
 	b.must(closeJob(id, "2026-03-04T10:00"))
 	if v := b.job(id); v.Result >= 0 || v.Level != "amber" || !strings.Contains(v.Words, "not tested") {
 		t.Fatalf("%d %s %s", v.Result, v.Level, v.Words)
@@ -244,6 +244,37 @@ func TestUntestedPurityAndScaleRounding(t *testing.T) {
 	b.refuse(back(id, Finished, "1", "0", "916", "2026-03-03T10:00"), "is closed")
 	fine := b.must(goldJob("J-3"))
 	b.refuse(issue(fine, "10.123", "916", "2026-03-02T10:00"), "scales read to 0.010 g")
+}
+
+// Hazard (review): a bar issued at a purity only stated, say 999 that was really
+// 995, makes the karigar look short or hides a loss, yet the job showed green.
+func TestUntestedIssuePurityIsNeverGreen(t *testing.T) {
+	b := start(t)
+	id := b.must(goldJob("J-1", "wastage", "3", "step", "1"))
+	in := issue(id, "10.000", "999", "2026-03-02T10:00")
+	in.Fields["tested"] = "stated"
+	b.must(in) // 9.990 g fine, not tested
+	b.must(back(id, Finished, "10.800", "0", "916", "2026-03-03T10:00"))
+	// 10.800 at 916 = 9.893; lost 0.097; allowed 3% of 9.893 = 0.297: within the wastage.
+	b.asks(closeJob(id, "2026-03-04T10:00"), "9.990 g fine of the metal on this job rests on a purity nobody tested")
+	b.must(closeJob(id, "2026-03-04T10:00"))
+	if v := b.job(id); v.Result != -200 || v.Untested != 9990 || v.Level != "amber" || !strings.Contains(v.Words, "not tested") {
+		t.Fatalf("%+v %s %q", v.Sum, v.Level, v.Words)
+	}
+}
+
+// Hazard (review): "4% of finished weight" read as 4% of the piece, when the
+// tool takes it on the fine metal in it. The words must say which.
+func TestWastageWordsSayFineMetal(t *testing.T) {
+	b := start(t)
+	gold := b.job(b.must(goldJob("J-1", "wastage", "4")))
+	silver := b.job(b.must(goldJob("J-2", "wastage", "4", "material", Silver, "basis", OnIssued)))
+	zari := b.job(b.must(goldJob("J-3", "wastage", "4", "material", Zari, "quality", "Kasab")))
+	for _, c := range [][2]string{{gold.Wastage, "4% of the fine metal in the finished work"}, {silver.Wastage, "4% of the fine metal issued less unused"}, {zari.Wastage, "4% of finished weight"}} {
+		if c[0] != c[1] {
+			t.Fatalf("got %q, want %q", c[0], c[1])
+		}
+	}
 }
 
 // Hazard: an open job read as settled, or as a shortage.
@@ -278,7 +309,7 @@ func TestShortageCannotBeQuietlyRemoved(t *testing.T) {
 	if v.Result != 1379-1694 { // 4% of 42.338 is 1.69352
 		t.Fatalf("result %d", v.Result)
 	}
-	for _, want := range []string{"agreed as 2.5% of finished weight and changed to 4%", "Under the first terms: 0.321 g fine short", "When it was closed the result was 0.321 g fine short", "owner agreed"} {
+	for _, want := range []string{"agreed as 2.5% of the fine metal in the finished work and changed to 4%", "Under the first terms: 0.321 g fine short", "When it was closed the result was 0.321 g fine short", "owner agreed"} {
 		if !strings.Contains(notes, want) {
 			t.Errorf("missing %q in\n%s", want, notes)
 		}
